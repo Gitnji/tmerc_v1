@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        font-family: 'Inter', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+    body {
+        @apply bg-white text-tmerc-neutral-900;
+    }
+    /* Tabular numerals for any cell rendering marks */
+    .tabular-nums {
+        font-feature-settings: "tnum";
+    }
+}
+
+@layer components {
+    /* Reusable button base — used by <x-ui.button> */
+    .btn {
+        @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-offset-2;
+    }
+    .btn-primary {
+        @apply btn bg-tmerc-primary text-white hover:bg-tmerc-primary-hover focus:ring-tmerc-primary;
+    }
+    .btn-secondary {
+        @apply btn bg-tmerc-neutral-100 text-tmerc-neutral-900 hover:bg-tmerc-neutral-300 focus:ring-tmerc-neutral-500;
+    }
+    .btn-danger {
+        @apply btn bg-tmerc-danger text-white hover:opacity-90 focus:ring-tmerc-danger;
+    }
+
+    /* Form input base — used by <x-ui.input> */
+    .form-input-base {
+        @apply block w-full rounded-md border-tmerc-neutral-300 shadow-sm focus:border-tmerc-primary focus:ring-tmerc-primary sm:text-sm;
+    }
+
+    /* Alert variants */
+    .alert {
+        @apply rounded-md p-4 text-sm border;
+    }
+    .alert-error {
+        @apply alert bg-red-50 border-tmerc-danger text-tmerc-danger;
+    }
+    .alert-success {
+        @apply alert bg-green-50 border-tmerc-success text-tmerc-success;
+    }
+    .alert-warning {
+        @apply alert bg-yellow-50 border-tmerc-warning text-yellow-800;
+    }
+}
